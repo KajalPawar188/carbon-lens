@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  --color-plum-bg: #faf7f9;
+  --color-plum-surface: #ffffff;
+  --color-plum-ink: #241b22;
+  --color-plum-muted: #5b4856;
+  --color-plum-primary: #7a2e5d;
+  --color-plum-primary-dark: #5e2147;
+  --color-plum-accent: #e8b4c8;
+  --color-plum-accent-soft: #f5dde7;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: #faf7f9;
+    color: #241b22;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: #faf7f9;
+    background-image: radial-gradient(rgba(36, 27, 34, 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: #241b22;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: #7a2e5d;
+    color: #ffffff;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 3px solid #7a2e5d;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .font-metric {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .plum-text {
+    color: #7a2e5d;
+  }
+
+  .brutal-card {
+    background-color: #ffffff;
+    border: 2.5px solid #241b22;
+    box-shadow: 6px 6px 0 #241b22;
+  }
+
+  .brutal-card-lg {
+    background-color: #ffffff;
+    border: 3px solid #241b22;
+    box-shadow: 8px 8px 0 #241b22;
+  }
+
+  .brutal-card-accent {
+    background-color: #e8b4c8;
+    border: 2.5px solid #241b22;
+    box-shadow: 5px 5px 0 #241b22;
+  }
+
+  .brutal-pill {
+    border: 2px solid #241b22;
+    box-shadow: 3px 3px 0 #241b22;
+  }
+
+  .brutal-button {
+    background-color: #7a2e5d;
+    color: #ffffff;
+    font-weight: 800;
+    border: 2.5px solid #241b22;
+    box-shadow: 4px 4px 0 #241b22;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  .brutal-button:hover:not(:disabled) {
+    background-color: #63234b;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #241b22;
+  }
+
+  .brutal-button:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #241b22;
+  }
+
+  .brutal-button:disabled {
+    opacity: 0.72;
+    cursor: not-allowed;
+  }
+
+  .brutal-button-accent {
+    background-color: #e8b4c8;
+    color: #241b22;
+    font-weight: 800;
+    border: 2.5px solid #241b22;
+    box-shadow: 4px 4px 0 #241b22;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  .brutal-button-accent:hover:not(:disabled) {
+    background-color: #df9db7;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #241b22;
+  }
+
+  .brutal-button-accent:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #241b22;
+  }
+
+  .feature-card {
+    background-color: #ffffff;
+    border: 2.5px solid #241b22;
+    box-shadow: 6px 6px 0 #241b22;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  }
+
+  .feature-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 #7a2e5d;
+    background-color: #fff9fc;
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 4.8s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlow 5.6s ease-in-out 1.1s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-delayed {
+    animation: none;
+  }
+}
