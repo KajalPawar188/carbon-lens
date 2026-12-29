@@ -2,6 +2,22 @@ import { co2 } from "@tgwf/co2";
 
 const swd = new co2({ model: "swd", version: 4 });
 
+export const GLOBAL_BASELINE = {
+  bytes: 2_400_000,
+  energyWh: 0.72,
+  co2Grams: 0.35568, // 2.40 MB * 0.300 kWh/GB * 494 gCO2e/kWh (SWDM v4)
+  grade: "C",
+};
+
+function formatDeltaVsGlobal(value, baseline) {
+  if (!baseline || baseline <= 0) return "SWDM v4 estimate";
+  const pct = Math.round(((value - baseline) / baseline) * 100);
+  if (pct === 0) return "Matches global avg";
+  return pct < 0
+    ? `↓ ${Math.abs(pct)}% vs global avg`
+    : `↑ ${pct}% vs global avg`;
+}
+
 function getGrade(co2Grams) {
   if (co2Grams <= 0.095) return "A+";
   if (co2Grams <= 0.186) return "A";
@@ -88,9 +104,9 @@ export async function analyzeWebsiteClient(parsedUrl, { signal } = {}) {
     energy: `${energyWh.toFixed(2)} Wh`,
     pageSize: `${pageSizeMB.toFixed(2)} MB`,
     grade: getGrade(co2Grams),
-    co2Change: isGreenHost ? "Green host verified" : "Standard grid",
-    energyChange: "SWDM v4 estimate",
-    sizeChange: `${Math.round(totalBytes / 1024)} KB transferred`,
+    co2Change: formatDeltaVsGlobal(co2Grams, GLOBAL_BASELINE.co2Grams),
+    energyChange: formatDeltaVsGlobal(energyWh, GLOBAL_BASELINE.energyWh),
+    sizeChange: formatDeltaVsGlobal(totalBytes, GLOBAL_BASELINE.bytes),
     analyzedAt: new Date().toLocaleTimeString([], {
       hour: "2-digit",
       minute: "2-digit",

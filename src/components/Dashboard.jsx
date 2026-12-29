@@ -1,23 +1,24 @@
 import { Activity, FileCode2, Leaf, RotateCcw, ShieldCheck, Zap } from "lucide-react";
+import { GLOBAL_BASELINE } from "../utils/analyzeWebsite";
 
-const SAMPLE_STATS = [
+const GLOBAL_BENCHMARK_STATS = [
   {
     icon: Leaf,
     title: "CO₂ PER VISIT",
-    value: "0.42 g",
-    change: "↓ 12% vs avg",
+    value: `${GLOBAL_BASELINE.co2Grams.toFixed(2)} g`,
+    change: `Grade ${GLOBAL_BASELINE.grade} baseline`,
   },
   {
     icon: Zap,
     title: "ENERGY USAGE",
-    value: "0.18 Wh",
-    change: "↓ 18% vs avg",
+    value: `${GLOBAL_BASELINE.energyWh.toFixed(2)} Wh`,
+    change: "0.300 kWh/GB",
   },
   {
     icon: FileCode2,
     title: "PAGE SIZE",
-    value: "1.24 MB",
-    change: "↓ 10% vs avg",
+    value: `${(GLOBAL_BASELINE.bytes / 1_000_000).toFixed(2)} MB`,
+    change: "Global median",
   },
 ];
 
@@ -43,7 +44,9 @@ function Dashboard({ analysisResult, onReset }) {
           change: analysisResult.sizeChange,
         },
       ]
-    : SAMPLE_STATS;
+    : GLOBAL_BENCHMARK_STATS;
+
+  const activeGrade = analysisResult ? analysisResult.grade : GLOBAL_BASELINE.grade;
 
   return (
     <section
@@ -57,14 +60,12 @@ function Dashboard({ analysisResult, onReset }) {
             <div className="flex flex-wrap items-center gap-2.5 mb-4">
               <span className="inline-flex items-center gap-2 text-xs font-extrabold tracking-wider text-[#241B22] bg-[#E8B4C8] border-2 border-[#241B22] shadow-[3px_3px_0_#241B22] rounded-full px-3.5 py-1.5">
                 <Activity className="w-3.5 h-3.5 text-[#7A2E5D] stroke-[2.5]" aria-hidden="true" />
-                {analysisResult ? "LIVE RESULT" : "SAMPLE REPORT"}
+                {analysisResult ? "LIVE RESULT" : "GLOBAL BENCHMARK"}
               </span>
 
-              {analysisResult && (
-                <span className="font-metric text-xs font-extrabold px-3 py-1.5 rounded-full bg-[#7A2E5D] text-[#FFFFFF] border-2 border-[#241B22] shadow-[3px_3px_0_#241B22]">
-                  Grade {analysisResult.grade}
-                </span>
-              )}
+              <span className="font-metric text-xs font-extrabold px-3 py-1.5 rounded-full bg-[#7A2E5D] text-[#FFFFFF] border-2 border-[#241B22] shadow-[3px_3px_0_#241B22]">
+                Grade {activeGrade}
+              </span>
 
               {analysisResult?.isGreenHost && (
                 <span className="inline-flex items-center gap-1 text-xs font-extrabold px-3 py-1.5 rounded-full bg-[#FAF7F9] text-[#7A2E5D] border-2 border-[#241B22] shadow-[3px_3px_0_#241B22]">
@@ -75,7 +76,7 @@ function Dashboard({ analysisResult, onReset }) {
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#241B22] break-all">
-              {analysisResult ? analysisResult.domain : "Website Impact Overview"}
+              {analysisResult ? analysisResult.domain : "Average Web Page Footprint"}
             </h2>
 
             <p className="text-[#5B4856] mt-2.5 text-sm font-medium leading-6">
@@ -85,7 +86,7 @@ function Dashboard({ analysisResult, onReset }) {
                       ? ` • Hosted by ${analysisResult.hostedBy}`
                       : ""
                   }.`
-                : "Example metrics for a typical optimized website. Enter any public URL above to run a live carbon check."}
+                : "Based on the global median page weight (2.4 MB) under the Sustainable Web Design v4 model. Enter any public URL above to see how your site compares."}
             </p>
 
             {analysisResult && onReset && (
@@ -95,7 +96,7 @@ function Dashboard({ analysisResult, onReset }) {
                 className="mt-4 brutal-button-accent inline-flex items-center gap-1.5 text-xs px-3.5 py-2 rounded-xl"
               >
                 <RotateCcw className="w-3.5 h-3.5 stroke-[2.5]" aria-hidden="true" />
-                Reset to sample report
+                Reset to global benchmark
               </button>
             )}
           </div>
